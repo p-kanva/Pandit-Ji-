@@ -1,5 +1,6 @@
 package com.example.panditji.auth.service;
 
+import com.example.panditji.auth.dto.AuthResponse;
 import com.example.panditji.auth.dto.UserDto;
 import com.example.panditji.auth.model.User;
 import com.example.panditji.auth.repo.UserRepository;
@@ -27,6 +28,8 @@ public class UserService {
         User saved = userRepository.save(u);
         return new UserDto(saved.getId(), saved.getUsername(), saved.getEmail(), saved.getRole());
     }
+
+
 
     public UserDto getByUsername(String username) {
         User u = userRepository.findByUsername(username).orElseThrow(() -> new UserNotFoundException("user not found"));

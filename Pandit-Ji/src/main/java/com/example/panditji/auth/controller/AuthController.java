@@ -28,13 +28,13 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<ApiResponse<UserDto>> signup(@Valid @RequestBody com.example.panditji.auth.dto.SignupRequest req) {
+    public ResponseEntity<ApiResponse<UserDto>> signup(@Valid @RequestBody SignupRequest req) {
         UserDto dto = userService.register(req.getUsername(), req.getEmail(), req.getPassword());
         return ResponseEntity.status(201).body(ApiResponse.success(dto, "user created"));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody com.example.panditji.auth.dto.LoginRequest req) {
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest req) {
         try {
             authManager.authenticate(new UsernamePasswordAuthenticationToken(req.getUsername(), req.getPassword()));
         } catch (BadCredentialsException ex) {
